@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>site-qa benchmark gallery: four vertical site kits</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f4f4; color: #1a1a1a;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.5; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  h2 { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; }
+  p.lead { color: #444; margin: 0 0 1.5rem; }
+  .summary { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+  .pill { background: #fff; border: 1px solid #ccc; border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .card { background: #fff; border: 1px solid #d0d0d0; border-radius: 10px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .score { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+  .score small { font-size: 1rem; color: #666; font-weight: 400; }
+  .bar { height: 8px; background: #e2e2e2; border-radius: 4px; margin: 0.75rem 0; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 100%; background: #2b2b2b; }
+  .card ul { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; color: #333; }
+  .card li { display: flex; justify-content: space-between; border-top: 1px solid #eee; padding: 0.2rem 0; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d0d0d0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+  th { background: #ebebeb; }
+  td.pass { font-weight: 600; }
+  pre { background: #1f1f1f; color: #f0f0f0; padding: 0.9rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .note { font-size: 0.88rem; color: #555; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #ccc; font-size: 0.88rem; color: #444; }
+  a { color: #1a1a1a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>site-qa benchmark gallery</h1>
+  <p class="lead">Verified local audit results for four vertical static site kits, checked with site-qa. Self-contained page: no external fonts, scripts or stylesheets.</p>
+
+  <div class="summary" aria-label="Summary">
+    <span class="pill">4 of 4 kits at 100/100</span>
+    <span class="pill">0 findings in total</span>
+    <span class="pill">Netlify <code>_headers</code> present on all 4</span>
+    <span class="pill">site-qa exit code 0 on all 4</span>
+  </div>
+
+  <h2>Vertical kit scores</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>dental-clinics</h3>
+      <div class="score">100<small>/100</small></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <ul>
+        <li><span>Performance</span><span>100</span></li>
+        <li><span>SEO &amp; AI readiness</span><span>100</span></li>
+        <li><span>Security &amp; SSL</span><span>100</span></li>
+        <li><span>Accessibility</span><span>100</span></li>
+        <li><span>Findings</span><span>0</span></li>
+        <li><span>site-qa checks passed</span><span>7 / 7</span></li>
+        <li><span>Netlify <code>_headers</code></span><span>present</span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>garages-mot</h3>
+      <div class="score">100<small>/100</small></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <ul>
+        <li><span>Performance</span><span>100</span></li>
+        <li><span>SEO &amp; AI readiness</span><span>100</span></li>
+        <li><span>Security &amp; SSL</span><span>100</span></li>
+        <li><span>Accessibility</span><span>100</span></li>
+        <li><span>Findings</span><span>0</span></li>
+        <li><span>site-qa checks passed</span><span>7 / 7</span></li>
+        <li><span>Netlify <code>_headers</code></span><span>present</span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>local-services</h3>
+      <div class="score">100<small>/100</small></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <ul>
+        <li><span>Performance</span><span>100</span></li>
+        <li><span>SEO &amp; AI readiness</span><span>100</span></li>
+        <li><span>Security &amp; SSL</span><span>100</span></li>
+        <li><span>Accessibility</span><span>100</span></li>
+        <li><span>Findings</span><span>0</span></li>
+        <li><span>site-qa checks passed</span><span>7 / 7</span></li>
+        <li><span>Netlify <code>_headers</code></span><span>present</span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>trades</h3>
+      <div class="score">100<small>/100</small></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <ul>
+        <li><span>Performance</span><span>100</span></li>
+        <li><span>SEO &amp; AI readiness</span><span>100</span></li>
+        <li><span>Security &amp; SSL</span><span>100</span></li>
+        <li><span>Accessibility</span><span>100</span></li>
+        <li><span>Findings</span><span>0</span></li>
+        <li><span>site-qa checks passed</span><span>7 / 7</span></li>
+        <li><span>Netlify <code>_headers</code></span><span>present</span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="note">Source: <code>kits_qa_scorecard.json</code> (generated 2026-12-25 20:10 UTC). Re-run locally on 2026-12-25 22:17 UTC: all four kits again scored 100 overall, with 0 findings, site-qa status pass, 7 of 7 checks passed and <code>_headers</code> present. The kits were served over plain local HTTP, so TLS was not assessed (<code>ssl_assessed=false</code>); the security sub-score reflects only the checks observed. Scores describe the checks in that run, not rankings or business outcomes.</p>
+
+  <h2>Sample CLI invocation</h2>
+  <pre><code>site-qa --url http://127.0.0.1:8000/ --extra-checks --json-out report.json --quiet
+echo "exit=$?"   # 0 = pass, 1 = fail, 2 = usage or runtime error</code></pre>
+
+  <h2>Check matrix</h2>
+  <table>
+    <thead>
+      <tr><th>Check</th><th>Type</th><th>What it verifies</th><th>dental-clinics</th><th>garages-mot</th><th>local-services</th><th>trades</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>http_and_links</code></td><td>Core</td><td>Landing page HTTP 200; no broken internal links</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>mobile_viewport</code></td><td>Core</td><td>Mobile viewport meta; fixed-width overflow hazards</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>meta_and_schema</code></td><td>Core</td><td>Title, description, single h1, canonical; JSON-LD parses</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>speed_and_hygiene</code></td><td>Core</td><td>TTFB and HTML size budgets, missing alt text, mixed content, placeholders</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>security_headers</code></td><td>Optional</td><td>HSTS, nosniff, Referrer-Policy, clickjacking protection</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>robots_ai_crawlers</code></td><td>Optional</td><td>robots.txt rules for OAI-SearchBot, ClaudeBot, PerplexityBot, GPTBot</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+      <tr><td><code>schema_structure</code></td><td>Optional</td><td>FAQPage Q&amp;A pairs; Service and LocalBusiness fields</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Optional checks warn by default; <code>--strict-extra-checks</code> makes their warnings fail the run. The Playwright visual check was not part of these kit runs.</p>
+
+  <footer>
+    site-qa is MIT licensed. Built by Craig Thomas, AI &amp; Software Engineer in South Wales ·
+    <a href="https://tinybigideas.com/craig-thomas">tinybigideas.com/craig-thomas</a>
+  </footer>
+</main>
+</body>
+</html>

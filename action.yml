@@ -1,0 +1,107 @@
+name: "site-qa"
+description: "Check a staging or production URL for broken links, mobile viewport issues, meta tags, JSON-LD schema, speed and optional Playwright visual/console problems."
+author: "tinyBIGideas"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Page URL to check (http or https)."
+    required: true
+  playwright:
+    description: "Run headless desktop and mobile browser checks (installs Playwright and Chromium)."
+    required: false
+    default: "false"
+  baseline:
+    description: "Path to a previous site-qa JSON report for a zero-regression gate."
+    required: false
+    default: ""
+  max-ttfb-ms:
+    description: "TTFB budget in milliseconds."
+    required: false
+    default: "1500"
+  warmup:
+    description: "Fetch the page once before measuring TTFB (cold-cache tolerance)."
+    required: false
+    default: "false"
+  check-external:
+    description: "Also check external links."
+    required: false
+    default: "false"
+  require-local-business:
+    description: "Require a LocalBusiness (or subtype) JSON-LD node."
+    required: false
+    default: "false"
+  extra-args:
+    description: "Additional site-qa CLI arguments."
+    required: false
+    default: ""
+  python-version:
+    description: "Python version used to run site-qa."
+    required: false
+    default: "3.12"
+
+outputs:
+  exit-code:
+    description: "site-qa exit code: 0 pass, 1 fail, 2 usage/runtime error."
+    value: ${{ steps.run.outputs.exit-code }}
+  report-json:
+    description: "Path to the JSON report."
+    value: site-qa-report.json
+  report-md:
+    description: "Path to the Markdown report."
+    value: site-qa-report.md
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install site-qa
+      shell: bash
+      env:
+        SITE_QA_PLAYWRIGHT: ${{ inputs.playwright }}
+      run: |
+        set -euo pipefail
+        if [ "$SITE_QA_PLAYWRIGHT" = "true" ]; then
+          python -m pip install "${GITHUB_ACTION_PATH}[playwright]"
+          python -m playwright install --with-deps chromium
+        else
+          python -m pip install "${GITHUB_ACTION_PATH}"
+        fi
+
+    - name: Run site-qa
+      id: run
+      shell: bash
+      env:
+        SITE_QA_URL: ${{ inputs.url }}
+        SITE_QA_PLAYWRIGHT: ${{ inputs.playwright }}
+        SITE_QA_BASELINE: ${{ inputs.baseline }}
+        SITE_QA_MAX_TTFB_MS: ${{ inputs.max-ttfb-ms }}
+        SITE_QA_WARMUP: ${{ inputs.warmup }}
+        SITE_QA_EXTERNAL: ${{ inputs.check-external }}
+        SITE_QA_LOCAL_BUSINESS: ${{ inputs.require-local-business }}
+        SITE_QA_EXTRA_ARGS: ${{ inputs.extra-args }}
+      run: |
+        set -uo pipefail
+        args=(--url "$SITE_QA_URL" --max-ttfb-ms "$SITE_QA_MAX_TTFB_MS" --json-out site-qa-report.json --md-out site-qa-report.md --screenshot-dir site-qa-screenshots)
+        [ "$SITE_QA_PLAYWRIGHT" = "true" ] && args+=(--playwright)
+        [ -n "$SITE_QA_BASELINE" ] && args+=(--baseline "$SITE_QA_BASELINE")
+        [ "$SITE_QA_WARMUP" = "true" ] && args+=(--warmup)
+        [ "$SITE_QA_EXTERNAL" = "true" ] && args+=(--check-external)
+        [ "$SITE_QA_LOCAL_BUSINESS" = "true" ] && args+=(--require-local-business)
+        # shellcheck disable=SC2206
+        extra=( $SITE_QA_EXTRA_ARGS )
+        set +e
+        site-qa "${args[@]}" "${extra[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f site-qa-report.md ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          cat site-qa-report.md >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$code"
